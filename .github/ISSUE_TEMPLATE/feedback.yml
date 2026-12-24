@@ -1,0 +1,20 @@
+name: Feedback
+description: Tell us how you like it, or suggest something
+labels: [feedback]
+body:
+  - type: input
+    id: time
+    attributes:
+      label: How long did you play, and how far did you get?
+  - type: textarea
+    id: good
+    attributes:
+      label: What was fun?
+  - type: textarea
+    id: bad
+    attributes:
+      label: What was boring, unclear, too easy or too hard?
+  - type: textarea
+    id: wish
+    attributes:
+      label: What would you add or change?
