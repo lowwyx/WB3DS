@@ -1,0 +1,25 @@
+# built files
+build/
+/release/
+*.3dsx
+*.cia
+Finished game/
+/Converter.exe
+converter/*.exe
+converter_error.txt
+__pycache__/
+# never upload anything from the original or made from it
+Copy to SD card/
+romfs/
+*.dat
+*.brf
+*.dds
+*.sco
+*.ogg
+*.wav
+*.mp3
+*.t3x
+*.msh
+*.ani
+*.ima
+*.sav
