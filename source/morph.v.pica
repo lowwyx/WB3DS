@@ -1,0 +1,59 @@
+; WB3DS, Copyright (C) 2026 WB3DS contributors
+; SPDX-License-Identifier: GPL-3.0-or-later (see LICENSE)
+; map figures: blends two frames of the walk and the standing pose
+.fvec viewproj[4]
+.fvec bone[3]
+.fvec wt
+.fvec light, ambient, diffuse
+.constf s(0.00012207, 0.00024414, 0.0, 1.0)
+.alias one s.wwww
+.alias zero s.zzzz
+.out outpos position
+.out outclr color
+.out outtc0 texcoord0
+.in posa
+.in nrma
+.in posb
+.in nrmb
+.in posr
+.in nrmr
+.in inuv
+.proc main
+	mov r9, wt
+	mov r1, posa
+	mul r0, r9.xxxx, r1
+	mov r1, posb
+	mad r0, r9.yyyy, r1, r0
+	mov r1, posr
+	mad r0, r9.zzzz, r1, r0
+	mul r0, s.xxxx, r0
+	mov r0.w, one
+	mov r1, nrma
+	mul r2, r9.xxxx, r1
+	mov r1, nrmb
+	mad r2, r9.yyyy, r1, r2
+	mov r1, nrmr
+	mad r2, r9.zzzz, r1, r2
+	dp4 r4.x, bone[0], r0
+	dp4 r4.y, bone[1], r0
+	dp4 r4.z, bone[2], r0
+	mov r4.w, one
+	dp3 r5.x, bone[0], r2
+	dp3 r5.y, bone[1], r2
+	dp3 r5.z, bone[2], r2
+	dp4 outpos.x, viewproj[0], r4
+	dp4 outpos.y, viewproj[1], r4
+	dp4 outpos.z, viewproj[2], r4
+	dp4 outpos.w, viewproj[3], r4
+	dp3 r6.x, r5.xyz, r5.xyz
+	rsq r6.x, r6.x
+	mul r5.xyz, r6.xxx, r5.xyz
+	dp3 r6.x, light, r5
+	max r6.x, zero, r6.x
+	mov r7, ambient
+	mov r10, diffuse
+	mad r7.xyz, r10.xyz, r6.xxx, r7.xyz
+	min outclr, one, r7
+	mul outtc0, s.yyyy, inuv
+	end
+.end

@@ -1,0 +1,64 @@
+; WB3DS, Copyright (C) 2026 WB3DS contributors
+; SPDX-License-Identifier: GPL-3.0-or-later (see LICENSE)
+; skinned characters, horses and rigid items (up to 28 bones, 3 weights)
+.fvec viewproj[4]
+.fvec bones[84]
+.fvec light, ambient, diffuse
+.constf s(0.00012207, 0.00024414, 0.00392157, 1.0)
+.constf z(0.0, 0.0, 0.0, 0.0)
+.alias zero z.xxxx
+.alias one s.wwww
+.out outpos position
+.out outclr color
+.out outtc0 texcoord0
+.in inpos
+.in innrm
+.in inuv
+.in inb
+.in inw
+.proc main
+	mul r0, s.xxxx, inpos
+	mov r0.w, one
+	mov r1, innrm
+	mul r8, s.zzzz, inw
+	mov r9, inb
+	mova a0.x, r9.x
+	dp4 r2.x, bones[a0.x+0], r0
+	dp4 r2.y, bones[a0.x+1], r0
+	dp4 r2.z, bones[a0.x+2], r0
+	dp3 r3.x, bones[a0.x+0], r1
+	dp3 r3.y, bones[a0.x+1], r1
+	dp3 r3.z, bones[a0.x+2], r1
+	mul r4.xyz, r8.xxx, r2.xyz
+	mul r5.xyz, r8.xxx, r3.xyz
+	mova a0.x, r9.y
+	dp4 r2.x, bones[a0.x+0], r0
+	dp4 r2.y, bones[a0.x+1], r0
+	dp4 r2.z, bones[a0.x+2], r0
+	dp3 r3.x, bones[a0.x+0], r1
+	dp3 r3.y, bones[a0.x+1], r1
+	dp3 r3.z, bones[a0.x+2], r1
+	mad r4.xyz, r8.yyy, r2.xyz, r4.xyz
+	mad r5.xyz, r8.yyy, r3.xyz, r5.xyz
+	mova a0.x, r9.z
+	dp4 r2.x, bones[a0.x+0], r0
+	dp4 r2.y, bones[a0.x+1], r0
+	dp4 r2.z, bones[a0.x+2], r0
+	mad r4.xyz, r8.zzz, r2.xyz, r4.xyz
+	mov r4.w, one
+	dp4 outpos.x, viewproj[0], r4
+	dp4 outpos.y, viewproj[1], r4
+	dp4 outpos.z, viewproj[2], r4
+	dp4 outpos.w, viewproj[3], r4
+	dp3 r6.x, r5.xyz, r5.xyz
+	rsq r6.x, r6.x
+	mul r5.xyz, r6.xxx, r5.xyz
+	dp3 r6.x, light, r5
+	max r6.x, zero, r6.x
+	mov r7, ambient
+	mov r10, diffuse
+	mad r7.xyz, r10.xyz, r6.xxx, r7.xyz
+	min outclr, one, r7
+	mul outtc0, s.yyyy, inuv
+	end
+.end

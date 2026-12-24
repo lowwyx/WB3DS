@@ -1,0 +1,22 @@
+; WB3DS, Copyright (C) 2026 WB3DS contributors
+; SPDX-License-Identifier: GPL-3.0-or-later (see LICENSE)
+; static world geometry with baked vertex colours
+.fvec viewproj[4]
+.constf k(0.00392157, 1.0, 0.0, 0.0)
+.out outpos position
+.out outclr color
+.out outtc0 texcoord0
+.in inpos
+.in inuv
+.in inclr
+.proc main
+	mov r0.xyz, inpos.xyz
+	mov r0.w, k.yyyy
+	dp4 outpos.x, viewproj[0], r0
+	dp4 outpos.y, viewproj[1], r0
+	dp4 outpos.z, viewproj[2], r0
+	dp4 outpos.w, viewproj[3], r0
+	mul outclr, k.xxxx, inclr
+	mov outtc0, inuv
+	end
+.end
